@@ -1,0 +1,272 @@
+:root {
+    --rouge: hsl(4, 100%, 67%);
+    --rouge-clair: hsl(4, 100%, 67%, 0.15);
+    --bleu-800: hsl(234, 29%, 20%);
+    --bleu-700: hsl(235, 18%, 26%);
+    --gris: hsl(0, 0%, 58%);
+    --blanc: hsl(0, 0%, 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--bleu-800);
+    background-color: var(--bleu-700);
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.carte, .succes {
+    width: 100%;
+    background: var(--blanc);
+    border-radius: 36px;
+    box-shadow: 0 32px 64px hsl(0, 0%, 0%, 0.2);
+}
+
+.carte {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 64px;
+    max-width: 928px;
+    padding: 24px;
+}
+
+.illustration {
+    flex: 0 0 400px;
+}
+
+.illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.contenu {
+    flex: 1;
+    padding-left: 40px;
+}
+
+h1, h2 {
+    line-height: 1;
+}
+
+h1 {
+    margin-bottom: 24px;
+    font-size: 52px;
+}
+
+h2 {
+    font-size: 56px;
+}
+
+ul {
+    margin-top: 24px;
+    list-style: none;
+}
+
+li {
+    display: flex;
+    gap: 16px;
+}
+
+li + li {
+    margin-top: 10px;
+}
+
+li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    background: url("assets/images/icon-list.svg") no-repeat;
+}
+
+form {
+    margin-top: 40px;
+}
+
+.ligne-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.message-erreur {
+  color: var(--rouge);
+}
+
+input {
+  width: 100%;
+  height: 56px;
+  padding: 0 24px;
+  font: inherit;
+  color: var(--bleu-800);
+  border: 1px solid hsl(0, 0%, 58%, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+input::placeholder {
+  color: var(--gris);
+}
+
+input:hover,
+input:focus {
+  border-color: var(--bleu-800);
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 0 1px var(--bleu-800);
+}
+
+input.champ-erreur {
+  color: var(--rouge);
+  background: var(--rouge-clair);
+  border-color: var(--rouge);
+}
+
+.bouton {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 24px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--blanc);
+  background: var(--bleu-800);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+
+.bouton:hover,
+.bouton:focus-visible {
+  background: linear-gradient(to right, #FF527B, #FF6A3A);
+  box-shadow: 0 16px 32px hsl(4, 100%, 67%, 0.4);
+}
+
+.bouton:focus-visible {
+  outline: 2px solid var(--bleu-800);
+  outline-offset: 3px;
+}
+
+.succes {
+  display: flex;
+  flex-direction: column;
+  max-width: 504px;
+  padding: 48px 64px 64px;
+}
+
+.succes img {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.succes h2 {
+  margin: 40px 0 24px;
+}
+
+.succes .bouton {
+  margin-top: 40px;
+}
+
+.attribution {
+  position: absolute;
+  bottom: 0;
+  padding: 8px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--blanc);
+}
+
+.attribution a {
+  color: inherit;
+}
+
+@media (max-width: 959px) {
+  .carte {
+    display: block;
+    max-width: 576px;
+  }
+
+  .contenu {
+    padding: 40px 24px 16px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .attribution {
+    position: static;
+  }
+}
+
+@media (max-width: 599px) {
+  body {
+    display: block;
+    padding: 0;
+  }
+
+  .carte,
+  .succes {
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .carte {
+    max-width: none;
+    padding: 0;
+  }
+
+  .contenu {
+    padding: 40px 24px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+
+  .succes {
+    max-width: none;
+    padding: 18vh 24px 40px;
+  }
+
+  .succes .bouton {
+    margin-top: auto;
+  }
+}
+
+.hidden {
+    display: none;
+}
+
+
+
