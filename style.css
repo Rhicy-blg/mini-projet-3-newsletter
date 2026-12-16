@@ -41,7 +41,7 @@ main {
     box-shadow: 0 32px 64px hsl(0, 0%, 0%, 0.2);
 }
 
-/* Flex-direction: row-reverse a été choisie car elle permet de disposer l'image a droite comme sur la maquette. */
+/* flex-direction: row-reverse a été choisie car elle permet de disposer l'image à droite comme sur la maquette. */
 
 .carte {
     display: flex;
