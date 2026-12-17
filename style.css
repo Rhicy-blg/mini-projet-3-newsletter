@@ -146,10 +146,11 @@ input:focus {
     box-shadow: 0 0 0 1px var(--bleu-800);
 }
 
-input.champ-erreur {
+input[aria-invalid="true"] {
     color: var(--rouge);
     background: var(--rouge-clair);
     border-color: var(--rouge);
+    box-shadow: 0 0 0 1px var(--rouge);
 }
 
 .bouton {
